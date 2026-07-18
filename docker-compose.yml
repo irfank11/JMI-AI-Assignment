@@ -1,0 +1,17 @@
+version: '3.9'
+
+# Local convenience runner for the already-built single container image.
+# Usage:
+#   1. cp server/.env.example .env   (then fill in GEMINI_API_KEY)
+#   2. docker compose up --build
+#   3. open http://localhost:8080
+services:
+  quizgen:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '8080:8080'
+    env_file:
+      - .env
+    restart: unless-stopped
